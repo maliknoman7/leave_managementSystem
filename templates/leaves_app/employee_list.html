@@ -1,0 +1,47 @@
+{% extends 'leaves_app/base.html' %}
+{% block page_title %}Employees{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center py-3 px-4">
+    <span>All Employees</span>
+    <a href="{% url 'employee_create' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> Add Employee</a>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="px-4">#</th>
+            <th>Name</th>
+            <th class="d-none d-md-table-cell">Email</th>
+            <th>Department</th>
+            <th class="d-none d-lg-table-cell">Annual</th>
+            <th class="d-none d-lg-table-cell">Sick</th>
+            <th class="d-none d-lg-table-cell">Casual</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for emp in employees %}
+          <tr>
+            <td class="px-4">{{ forloop.counter }}</td>
+            <td><strong>{{ emp.name }}</strong></td>
+            <td class="d-none d-md-table-cell text-muted small">{{ emp.email }}</td>
+            <td>{{ emp.department }}</td>
+            <td class="d-none d-lg-table-cell">{{ emp.annual_leave_balance }}</td>
+            <td class="d-none d-lg-table-cell">{{ emp.sick_leave_balance }}</td>
+            <td class="d-none d-lg-table-cell">{{ emp.casual_leave_balance }}</td>
+            <td>
+              <a href="{% url 'employee_edit' emp.pk %}" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+              <a href="{% url 'employee_delete' emp.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="8" class="text-center text-muted py-4">No employees found. <a href="{% url 'employee_create' %}">Add one</a>.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'leaves_app/base.html' %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-7">
+    <div class="card">
+      <div class="card-header py-3 px-4">{{ title }}</div>
+      <div class="card-body p-4">
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-semibold">Employee</label>
+              {{ form.employee }}
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Leave Type</label>
+              {{ form.leave_type }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Start Date</label>
+              {{ form.start_date }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">End Date</label>
+              {{ form.end_date }}
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Reason</label>
+              {{ form.reason }}
+            </div>
+          </div>
+          {% if form.errors %}
+            <div class="alert alert-danger mt-3">{{ form.errors }}</div>
+          {% endif %}
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a href="{% url 'leave_list' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

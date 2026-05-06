@@ -1,0 +1,27 @@
+{% extends 'leaves_app/base.html' %}
+{% block page_title %}Update Status{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-5">
+    <div class="card">
+      <div class="card-header py-3 px-4">Update Leave Status</div>
+      <div class="card-body p-4">
+        <div class="mb-3 p-3 rounded" style="background:#f8fafc">
+          <div><strong>{{ leave.employee.name }}</strong> — {{ leave.get_leave_type_display }}</div>
+          <div class="text-muted small mt-1">{{ leave.start_date }} to {{ leave.end_date }} ({{ leave.days_count }} days)</div>
+          <div class="text-muted small mt-1">{{ leave.reason }}</div>
+        </div>
+        <form method="post">
+          {% csrf_token %}
+          <label class="form-label fw-semibold">Status</label>
+          {{ form.status }}
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a href="{% url 'leave_list' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
